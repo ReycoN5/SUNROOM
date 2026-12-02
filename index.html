@@ -105,6 +105,13 @@ setTimeout(function () {
   <symbol id="i-telegram" viewBox="0 0 24 24" fill="currentColor">
     <path d="M21.7 4.3 18.9 19c-.2 1-.8 1.2-1.6.8l-4.4-3.3-2.1 2c-.2.2-.4.4-.9.4l.3-4.4 8.1-7.3c.4-.3-.1-.5-.6-.2L7.7 12.1 3.4 10.8c-.9-.3-.9-.9.2-1.3L20.2 3c.8-.3 1.5.2 1.5 1.3Z"/>
   </symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+    <path d="M6 6l12 12M18 6L6 18"/>
+  </symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+    <rect x="3.5" y="5" width="17" height="15.5" rx="2.6"/>
+    <path d="M8 3.4v3.2M16 3.4v3.2M3.5 10h17"/>
+  </symbol>
   <symbol id="i-sparkle" viewBox="0 0 24 24" fill="currentColor">
     <path d="M12 2.4q1.1 8.4 9.6 9.6-8.5 1.2-9.6 9.6-1.1-8.4-9.6-9.6Q11 10.8 12 2.4Z"/>
   </symbol>
@@ -200,6 +207,12 @@ setTimeout(function () {
       </div>
 
       <figure class="portrait" data-reveal style="--d:.16s">
+        <div class="portrait__frame">
+          <picture>
+            <source srcset="assets/img/model-hero.webp" type="image/webp">
+            <img src="assets/img/model-hero.jpg" alt="Загар в студии Sunroom" width="335" height="938">
+          </picture>
+        </div>
         <figcaption class="script portrait__cap">
           <svg class="portrait__heart" aria-hidden="true"><use href="#i-heart-doodle"/></svg>
           Пусть твой загар будет идеальным
@@ -515,11 +528,32 @@ setTimeout(function () {
       </header>
 
       <div class="gal">
-        <figure class="gal__item gal__item--soon" data-reveal style="--d:.2s">
-          <div class="gal__soon">
-            <svg aria-hidden="true"><use href="#i-sun"/></svg>
-            <p>Фото студии<br>и кабины — скоро</p>
-          </div>
+        <figure class="gal__item gal__item--tall" data-reveal>
+          <picture>
+            <source srcset="assets/img/model-portrait.webp" type="image/webp">
+            <img src="assets/img/model-portrait.jpg" alt="Загар в студии Sunroom" width="412" height="690" loading="lazy">
+          </picture>
+        </figure>
+
+        <figure class="gal__item" data-reveal style="--d:.05s">
+          <picture>
+            <source srcset="assets/img/detail-sun.webp" type="image/webp">
+            <img src="assets/img/detail-sun.jpg" alt="Логотип Sunroom — солнце" width="900" height="900" loading="lazy">
+          </picture>
+        </figure>
+
+        <figure class="gal__item" data-reveal style="--d:.1s">
+          <picture>
+            <source srcset="assets/img/detail-palm.webp" type="image/webp">
+            <img src="assets/img/detail-palm.jpg" alt="Золотая пальма на мраморе" width="900" height="900" loading="lazy">
+          </picture>
+        </figure>
+
+        <figure class="gal__item gal__item--wide" data-reveal style="--d:.15s">
+          <picture>
+            <source srcset="assets/img/detail-card.webp" type="image/webp">
+            <img src="assets/img/detail-card.jpg" alt="Фирменный бланк Sunroom" width="900" height="900" loading="lazy">
+          </picture>
         </figure>
 
         <figure class="gal__item gal__item--soon" data-reveal style="--d:.2s">
@@ -529,32 +563,11 @@ setTimeout(function () {
           </div>
         </figure>
 
-        <figure class="gal__item gal__item--soon" data-reveal style="--d:.2s">
-          <div class="gal__soon">
-            <svg aria-hidden="true"><use href="#i-sun"/></svg>
-            <p>Фото студии<br>и кабины — скоро</p>
-          </div>
-        </figure>
-
-        <figure class="gal__item gal__item--soon" data-reveal style="--d:.2s">
-          <div class="gal__soon">
-            <svg aria-hidden="true"><use href="#i-sun"/></svg>
-            <p>Фото студии<br>и кабины — скоро</p>
-          </div>
-        </figure>
-
-        <figure class="gal__item gal__item--soon" data-reveal style="--d:.2s">
-          <div class="gal__soon">
-            <svg aria-hidden="true"><use href="#i-sun"/></svg>
-            <p>Фото студии<br>и кабины — скоро</p>
-          </div>
-        </figure>
-
-        <figure class="gal__item gal__item--soon" data-reveal style="--d:.2s">
-          <div class="gal__soon">
-            <svg aria-hidden="true"><use href="#i-sun"/></svg>
-            <p>Фото студии<br>и кабины — скоро</p>
-          </div>
+        <figure class="gal__item gal__item--tall" data-reveal style="--d:.25s">
+          <picture>
+            <source srcset="assets/img/model-hero.webp" type="image/webp">
+            <img src="assets/img/model-hero.jpg" alt="Модель с красивым загаром" width="335" height="938" loading="lazy">
+          </picture>
         </figure>
       </div>
     </div>
@@ -599,13 +612,6 @@ setTimeout(function () {
                 <span class="contacts__label">Телефон</span>
                 <p><a class="contacts__phone" href="tel:+79235037005">+7 923 503-70-05</a></p>
                 <p class="contacts__note">Запись и вопросы — по телефону</p>
-              </div>
-            </li>
-            <li>
-              <svg class="contacts__ico" aria-hidden="true"><use href="#i-telegram"/></svg>
-              <div>
-                <span class="contacts__label">Telegram <em class="soon">скоро</em></span>
-                <p class="contacts__note">Запись через Telegram появится позже — мы уже готовим её.</p>
               </div>
             </li>
           </ul>
@@ -676,7 +682,111 @@ setTimeout(function () {
   </div>
 </footer>
 
-<a class="fab" href="tel:+79235037005" data-book aria-label="Позвонить и записаться">
+<div class="modal" id="book" aria-hidden="true">
+  <div class="modal__overlay" data-close></div>
+
+  <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="book-title">
+    <button class="modal__close" type="button" data-close aria-label="Закрыть">
+      <svg aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+
+    <div class="modal__body">
+      <form class="bookform" novalidate>
+        <p class="eyebrow">Запись</p>
+        <h2 class="modal__title" id="book-title">Записаться</h2>
+        <p class="script modal__script">Выберите удобный день и время</p>
+
+        <label class="field">
+          <span class="field__label">Ваше имя</span>
+          <input class="field__input" type="text" name="name" placeholder="Как к вам обращаться"
+                 autocomplete="name" maxlength="60" required>
+          <span class="field__err">Напишите, пожалуйста, имя</span>
+        </label>
+
+        <div class="field" data-date-field>
+          <span class="field__label">Дата</span>
+          <input type="hidden" name="date" value="">
+          <div class="picker">
+            <button class="field__input picker__trigger" type="button" data-cal-toggle
+                    aria-expanded="false" aria-controls="cal-grid">
+              <svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>
+              <span data-cal-label>Выберите дату</span>
+              <i class="picker__caret" aria-hidden="true"></i>
+            </button>
+
+            <div class="cal" hidden>
+              <div class="cal__head">
+                <button class="cal__nav" type="button" data-cal-prev aria-label="Предыдущий месяц">
+                  <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+                </button>
+                <p class="cal__month" data-cal-month aria-live="polite"></p>
+                <button class="cal__nav cal__nav--next" type="button" data-cal-next aria-label="Следующий месяц">
+                  <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+                </button>
+              </div>
+
+              <div class="cal__dow" aria-hidden="true">
+                <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+              </div>
+
+              <div class="cal__grid" id="cal-grid" role="group" aria-label="Выберите дату" data-cal-days></div>
+            </div>
+          </div>
+          <span class="field__err">Выберите дату</span>
+        </div>
+
+        <div class="field" data-time-field>
+          <span class="field__label">Время</span>
+          <input type="hidden" name="time" value="">
+          <div class="timepane">
+            <button class="timepane__nav timepane__nav--prev" type="button" data-time-prev aria-label="Раннее время">
+              <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+
+            <div class="slots" role="group" aria-label="Время визита" data-slots></div>
+
+            <button class="timepane__nav timepane__nav--next" type="button" data-time-next aria-label="Позднее время">
+              <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+          </div>
+          <span class="field__err">Выберите время</span>
+        </div>
+
+        <button class="btn btn--gold btn--block bookform__submit" type="submit">
+          Отправить заявку
+          <svg class="btn__ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </button>
+
+        <p class="bookform__note">
+          Мы работаем ежедневно с 10:00 до 20:00. Заявку подтвердит администратор.
+        </p>
+      </form>
+
+      <div class="bookdone" hidden>
+        <p class="eyebrow">Готово</p>
+        <h2 class="modal__title">Заявка собрана</h2>
+        <p class="modal__script script">Осталось подтвердить</p>
+
+        <pre class="bookdone__text" data-book-text></pre>
+
+        <div class="bookdone__actions">
+          <a class="btn btn--gold btn--block" data-book-send href="tel:+79235037005">
+            Отправить в Telegram
+            <svg class="btn__ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <button class="btn btn--ghost btn--block" type="button" data-copy>Скопировать заявку</button>
+        </div>
+
+        <a class="bookdone__phone" href="tel:+79235037005">+7 923 503-70-05</a>
+        <p class="bookform__note" data-book-hint>
+          Позвоните — администратор подтвердит время и ответит на вопросы.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<a class="fab" href="tel:+79235037005" data-book aria-label="Записаться по телефону">
   <svg aria-hidden="true"><use href="#i-phone"/></svg>
 </a>
 

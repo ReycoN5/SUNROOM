@@ -1,0 +1,6 @@
+project_id = "sunroom"
+
+# Публичная функция: её вызывают с сайта без авторизации.
+# Защита — валидация, RLS и лимиты внутри базы, а не JWT.
+[functions.create-booking]
+verify_jwt = false
