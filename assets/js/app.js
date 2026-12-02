@@ -1,0 +1,295 @@
+/* ==========================================================================
+   Sunroom — поведение страницы
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  /* ---------------------------------------------------------------------
+     НАСТРОЙКИ
+
+     Когда появится запись через Telegram — впишите ссылку, например:
+       book: 'https://t.me/sunroom_nk'
+     и все кнопки [data-book] вместо звонка поведут в Telegram.
+     Пустая строка = звонок по телефону.
+     --------------------------------------------------------------------- */
+  var SITE = {
+    phone: '+79235037005',
+    book: ''
+  };
+
+  var doc = document;
+  var root = doc.documentElement;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (sel, ctx) { return (ctx || doc).querySelector(sel); };
+  var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || doc).querySelectorAll(sel)); };
+
+  /* ---------- 1. Запись: телефон или Telegram ---------- */
+  function initBooking() {
+    var href = SITE.book || ('tel:' + SITE.phone);
+    var external = /^https?:/.test(href);
+    $$('[data-book]').forEach(function (el) {
+      el.setAttribute('href', href);
+      if (external) {
+        el.setAttribute('target', '_blank');
+        el.setAttribute('rel', 'noopener');
+      }
+    });
+  }
+
+  /* ---------- 2. Шапка при прокрутке ---------- */
+  function initHeader() {
+    var hdr = $('#hdr');
+    if (!hdr) return;
+
+    var onScroll = function () {
+      hdr.classList.toggle('is-scrolled', window.scrollY > 24);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  /* ---------- 3. Мобильное меню ---------- */
+  function initMenu() {
+    var hdr = $('#hdr');
+    var nav = $('#nav');
+    var burger = $('.burger');
+    if (!hdr || !nav || !burger) return;
+
+    var close = function () {
+      burger.setAttribute('aria-expanded', 'false');
+      burger.setAttribute('aria-label', 'Открыть меню');
+      hdr.classList.remove('is-open');
+      nav.classList.remove('is-open');
+      doc.body.classList.remove('is-locked');
+    };
+
+    var open = function () {
+      burger.setAttribute('aria-expanded', 'true');
+      burger.setAttribute('aria-label', 'Закрыть меню');
+      hdr.classList.add('is-open');
+      nav.classList.add('is-open');
+      doc.body.classList.add('is-locked');
+    };
+
+    burger.addEventListener('click', function () {
+      var isOpen = burger.getAttribute('aria-expanded') === 'true';
+      isOpen ? close() : open();
+    });
+
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest('a')) close();
+    });
+
+    doc.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 1080) close();
+    });
+  }
+
+  /* ---------- 4. Подсветка активного пункта ---------- */
+  function initSpy() {
+    var links = $$('.hdr__nav a');
+    if (!links.length || !('IntersectionObserver' in window)) return;
+
+    var map = {};
+    var sections = [];
+    links.forEach(function (link) {
+      var id = link.getAttribute('href');
+      var section = id && id.length > 1 ? $(id) : null;
+      if (section) {
+        map[section.id] = link;
+        sections.push(section);
+      }
+    });
+
+    var visible = {};
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        visible[entry.target.id] = entry.isIntersecting ? entry.intersectionRatio : 0;
+      });
+      var bestId = null;
+      var best = 0;
+      Object.keys(visible).forEach(function (id) {
+        if (visible[id] > best) { best = visible[id]; bestId = id; }
+      });
+      links.forEach(function (l) { l.classList.remove('is-active'); });
+      if (bestId && map[bestId]) map[bestId].classList.add('is-active');
+    }, { rootMargin: '-45% 0px -45% 0px', threshold: [0, .25, .5, 1] });
+
+    sections.forEach(function (s) { observer.observe(s); });
+  }
+
+  /* ---------- 5. Появление блоков ---------- */
+  function initReveal() {
+    var items = $$('[data-reveal]');
+    if (!items.length) return;
+
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('is-in'); });
+      return;
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: .12 });
+
+    items.forEach(function (el) { observer.observe(el); });
+  }
+
+  /* ---------- 6. Лёгкий параллакс пальм ---------- */
+  function initParallax() {
+    if (reduceMotion || window.innerWidth < 760) return;
+    var palms = $$('.hero__palm');
+    var hero = $('.hero');
+    if (!palms.length || !hero) return;
+
+    var ticking = false;
+
+    var update = function () {
+      var rect = hero.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) {
+        ticking = false;
+        return;
+      }
+      var progress = Math.max(0, Math.min(1, -rect.top / Math.max(1, rect.height)));
+      palms.forEach(function (palm, i) {
+        var shift = progress * (i ? -46 : 64);
+        palm.style.transform =
+          'translate3d(0,' + shift.toFixed(1) + 'px,0)' +
+          (i ? ' rotate(158deg)' : ' rotate(-8deg)');
+      });
+      ticking = false;
+    };
+
+    var onScroll = function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  /* ---------- 7. Клубная карта ---------- */
+  function initClubCard() {
+    var grid = $('.clubcard__grid');
+    if (!grid) return;
+
+    var cells = $$('.cell', grid);
+
+    grid.addEventListener('click', function (e) {
+      var cell = e.target.closest('.cell');
+      if (!cell) return;
+      var on = cell.getAttribute('aria-pressed') === 'true';
+      cell.setAttribute('aria-pressed', on ? 'false' : 'true');
+    });
+
+    var reset = $('[data-club-reset]');
+    if (reset) {
+      reset.addEventListener('click', function () {
+        cells.forEach(function (c) {
+          if (c.getAttribute('aria-pressed') === 'true') {
+            c.setAttribute('aria-pressed', 'false');
+          }
+        });
+      });
+    }
+  }
+
+  /* ---------- 8. «Сейчас открыто» по Новокузнецку ---------- */
+  function initStatus() {
+    var box = $('[data-status]');
+    if (!box) return;
+
+    var text = $('.status__text', box);
+    var OPEN = 10 * 60;   // 10:00
+    var CLOSE = 20 * 60;  // 20:00
+
+    function localMinutes() {
+      try {
+        var parts = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Novokuznetsk',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).formatToParts(new Date());
+        var h = 0, m = 0;
+        parts.forEach(function (p) {
+          if (p.type === 'hour') h = parseInt(p.value, 10);
+          if (p.type === 'minute') m = parseInt(p.value, 10);
+        });
+        return h * 60 + m;
+      } catch (err) {
+        var now = new Date();
+        return now.getHours() * 60 + now.getMinutes();
+      }
+    }
+
+    function render() {
+      var now = localMinutes();
+      var open = now >= OPEN && now < CLOSE;
+      box.classList.toggle('is-open', open);
+      if (text) {
+        text.textContent = open
+          ? 'Сейчас открыто · до 20:00'
+          : (now < OPEN ? 'Сейчас закрыто · откроемся в 10:00' : 'Сейчас закрыто · откроемся завтра в 10:00');
+      }
+    }
+
+    render();
+    window.setInterval(render, 60000);
+  }
+
+  /* ---------- 9. Мелочи ---------- */
+  function initMisc() {
+    var year = $('[data-year]');
+    if (year) year.textContent = String(new Date().getFullYear());
+
+    // Плавный переход к якорям с учётом липкой шапки
+    doc.addEventListener('click', function (e) {
+      var link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      var id = link.getAttribute('href');
+      if (!id || id === '#') return;
+      var target = $(id);
+      if (!target) return;
+
+      e.preventDefault();
+      var top = target.getBoundingClientRect().top + window.pageYOffset -
+        (window.innerWidth > 1080 ? 78 : 64);
+      window.scrollTo({ top: top, behavior: reduceMotion ? 'auto' : 'smooth' });
+
+      if (history.replaceState) history.replaceState(null, '', id);
+    });
+  }
+
+  /* ---------- Запуск ---------- */
+  function boot() {
+    root.classList.add('js-ready');
+    initBooking();
+    initHeader();
+    initMenu();
+    initSpy();
+    initReveal();
+    initParallax();
+    initClubCard();
+    initStatus();
+    initMisc();
+  }
+
+  if (doc.readyState === 'loading') {
+    doc.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
